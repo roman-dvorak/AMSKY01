@@ -1,0 +1,26 @@
+[Unit]
+Description=AMSKY02 Data Logger (AMSKY02_SVAKOV)
+After=network.target
+
+[Service]
+Type=simple
+User=astrometers
+Group=astrometers
+WorkingDirectory=/home/astrometers/repos/AMSKY02/sw
+Environment=HOME=/home/astrometers
+ExecStart=/home/astrometers/repos/AMSKY01/venv/bin/python3 amsky_viewer.py \
+    --port /dev/ttyACM0 \
+    --baud 115200 \
+    --no-gui \
+    --verbose \
+    --log \
+    --log-name AMSKY02_SVAKOV \
+    --log-path /home/astrometers/log/AMSKY \
+    --sqm-zp 11.976
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

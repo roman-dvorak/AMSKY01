@@ -1,0 +1,15 @@
+[Unit]
+Description=AMSKY01 Log Upload via rclone (AMSKY02_SVAKOV)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=astrometers
+Group=astrometers
+Environment=HOME=/home/astrometers
+ExecStart=/usr/bin/rclone copy /home/astrometers/log/AMSKY remote:/storage/meteo/svakov/AMSKY02 \
+    --min-age 12m \
+    --log-level INFO
+StandardOutput=journal
+StandardError=journal

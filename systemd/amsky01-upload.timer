@@ -1,0 +1,10 @@
+[Unit]
+Description=AMSKY01 periodický upload logů (AMSKY02_SVAKOV)
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=15min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

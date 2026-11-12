@@ -1,4 +1,5 @@
 venv
+systemd/.env
 
 *-backups
 *-save.kicad_pcb
